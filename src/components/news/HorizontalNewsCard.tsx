@@ -50,14 +50,14 @@ export function HorizontalNewsCard({ article }: HorizontalNewsCardProps) {
           )}
         </div>
 
-        <h4 className="type-h4 text-[var(--text-primary)] line-clamp-2">
+        <h3 className="type-h4 text-[var(--text-primary)] line-clamp-2">
           <Link
             href={`/article/${article.slug}`}
             className="editorial-link-underline after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)]"
           >
             {article.title}
           </Link>
-        </h4>
+        </h3>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5">
           {author && (

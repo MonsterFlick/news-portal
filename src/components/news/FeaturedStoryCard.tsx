@@ -62,7 +62,7 @@ export function FeaturedStoryCard({ article }: FeaturedStoryCardProps) {
       {/* Bottom Overlaid Editorial Block */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 space-y-2.5">
         {article.kicker && (
-          <p className="type-kicker text-sky-300">{article.kicker}</p>
+          <p className="type-kicker text-white/90">{article.kicker}</p>
         )}
 
         <h2 className="type-h2 text-[var(--text-on-media)] line-clamp-3">

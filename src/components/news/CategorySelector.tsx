@@ -127,7 +127,7 @@ export function CategorySelector({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex items-center justify-between overflow-hidden rounded-full p-1 gap-1",
+          "relative flex h-[46px] items-center justify-between overflow-hidden rounded-full p-1 gap-1",
           sticky
             ? "glass-chrome"
             : "bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)]"
