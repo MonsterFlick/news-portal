@@ -29,15 +29,9 @@ export function MobileHeader() {
 
       <Link
         href="/"
-        className="flex items-center gap-2 focus-visible:outline-none"
+        className="flex items-center focus-visible:outline-none"
       >
-        <span
-          className="flex h-7 w-7 items-center justify-center rounded-[8px] text-xs font-bold text-white"
-          style={{ background: "var(--accent-gradient)" }}
-        >
-          M
-        </span>
-        <span className="text-base font-bold tracking-tight text-[var(--text-primary)]">
+        <span className="font-editorial text-lg font-bold tracking-tight text-[var(--text-primary)]">
           MERIDIAN
         </span>
       </Link>

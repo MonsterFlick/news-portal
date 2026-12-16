@@ -49,13 +49,10 @@ export function TrendingWidget() {
                 <span
                   className={
                     isTop
-                      ? "text-lg font-bold leading-none pt-0.5 bg-clip-text text-transparent shrink-0"
+                      ? "text-lg font-bold leading-none pt-0.5 text-[var(--accent-primary)] shrink-0"
                       : "text-lg font-bold leading-none pt-0.5 text-[var(--text-subtle)] shrink-0"
                   }
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    ...(isTop ? { backgroundImage: "var(--accent-gradient)" } : {}),
-                  }}
+                  style={{ fontFamily: "var(--font-mono)" }}
                 >
                   {rankNum}
                 </span>
@@ -77,6 +74,7 @@ export function TrendingWidget() {
                     <EditorialImage
                       src={article.imageUrl}
                       alt={article.imageAlt}
+                      sizes="48px"
                       className="h-full w-full"
                     />
                   </div>

@@ -61,7 +61,7 @@ export function BookmarkButton({
         className={cn(
           isLarge ? "h-[18px] w-[18px]" : "h-4 w-4",
           "stroke-[1.9] transition-transform",
-          saved && "fill-current"
+          saved && "fill-current animate-bookmark-pop"
         )}
       />
     </motion.button>

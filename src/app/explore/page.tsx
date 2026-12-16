@@ -45,7 +45,7 @@ export default function ExplorePage() {
         <button
           type="button"
           onClick={openSearch}
-          className="inline-flex h-11 shrink-0 items-center gap-2.5 rounded-full px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.28)] hover:opacity-95 transition-opacity self-start md:self-center"
+          className="inline-flex h-11 shrink-0 items-center gap-2.5 rounded-full px-5 text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity self-start md:self-center"
           style={{ background: "var(--accent-gradient)" }}
         >
           <Search className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default function ExplorePage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 min-[1440px]:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {CATEGORIES.filter((c) => c.slug !== "all").map((cat) => {
             const count = counts[cat.slug as Exclude<CategorySlug, "all">];
             return (
@@ -141,7 +141,7 @@ export default function ExplorePage() {
           sticky={false}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 min-[1440px]:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           {deskArticles.map((article, idx) => (
             <StandardNewsCard key={article.id} article={article} index={idx} />
           ))}

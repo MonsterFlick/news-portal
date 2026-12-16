@@ -63,21 +63,13 @@ export function MobileDrawer() {
             <div className="space-y-6">
               {/* Top Row */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="flex h-8 w-8 items-center justify-center rounded-[10px] text-sm font-bold text-white"
-                    style={{ background: "var(--accent-gradient)" }}
-                  >
-                    M
-                  </span>
-                  <div>
-                    <p className="text-sm font-bold text-[var(--text-primary)]">
-                      MERIDIAN
-                    </p>
-                    <p className="text-[11px] text-[var(--text-muted)]">
-                      Global Digital Edition
-                    </p>
-                  </div>
+                <div>
+                  <p className="font-editorial text-lg font-bold tracking-tight text-[var(--text-primary)]">
+                    MERIDIAN
+                  </p>
+                  <p className="text-[11px] text-[var(--text-muted)]">
+                    Global Digital Edition
+                  </p>
                 </div>
                 <button
                   type="button"

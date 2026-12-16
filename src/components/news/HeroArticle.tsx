@@ -31,6 +31,7 @@ export function HeroArticle({ article }: HeroArticleProps) {
   return (
     <motion.article
       ref={containerRef}
+      data-cursor="read"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.44, ease: motionTokens.easeOutExpo }}
@@ -78,10 +79,7 @@ export function HeroArticle({ article }: HeroArticleProps) {
         <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-6 lg:py-3 lg:pl-2 lg:pr-2 gap-6">
           <div className="space-y-3.5">
             {article.kicker && (
-              <p
-                className="type-kicker bg-clip-text text-transparent inline-block"
-                style={{ backgroundImage: "var(--accent-gradient)" }}
-              >
+              <p className="type-kicker text-[var(--accent-primary)]">
                 {article.kicker}
               </p>
             )}
@@ -89,7 +87,7 @@ export function HeroArticle({ article }: HeroArticleProps) {
             <h1 className="type-display text-[var(--text-primary)] line-clamp-3">
               <Link
                 href={`/article/${article.slug}`}
-                className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)] transition-colors duration-200"
+                className="editorial-link-underline after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)] transition-colors duration-200"
               >
                 {article.title}
               </Link>

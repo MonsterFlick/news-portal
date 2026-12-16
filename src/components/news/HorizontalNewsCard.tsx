@@ -2,10 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import type { Article } from "@/types/news";
 import { AUTHORS } from "@/data/mockNews";
-import { cardRevealVariants } from "@/lib/motion";
 import { EditorialImage } from "./EditorialImage";
 import { MetaTimestamp } from "./MetaTimestamp";
 import { BookmarkButton } from "./BookmarkButton";
@@ -15,16 +13,12 @@ interface HorizontalNewsCardProps {
   index?: number;
 }
 
-export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardProps) {
+export function HorizontalNewsCard({ article }: HorizontalNewsCardProps) {
   const author = AUTHORS[article.authorId];
 
   return (
-    <motion.article
-      custom={index}
-      variants={cardRevealVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+    <article
+      data-cursor="read"
       className="news-card-surface group relative flex flex-row-reverse sm:flex-row items-center gap-4 p-3.5 sm:p-4"
     >
       {/* Thumbnail: Right on Mobile (84x84), Left on Desktop (120x90) */}
@@ -32,6 +26,7 @@ export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardPro
         <EditorialImage
           src={article.imageUrl}
           alt={article.imageAlt}
+          sizes="(max-width: 640px) 84px, 120px"
           className="h-full w-full"
           imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
@@ -45,7 +40,7 @@ export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardPro
           </span>
           {article.kicker && (
             <>
-              <span aria-hidden="true" className="text-[var(--text-subtle)] text-[10px]">
+              <span aria-hidden="true" className="text-[var(--text-muted)] text-[10px]">
                 ·
               </span>
               <span className="hidden sm:inline type-kicker text-[var(--text-muted)] truncate">
@@ -58,7 +53,7 @@ export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardPro
         <h4 className="type-h4 text-[var(--text-primary)] line-clamp-2">
           <Link
             href={`/article/${article.slug}`}
-            className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)] transition-colors duration-200"
+            className="editorial-link-underline after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)]"
           >
             {article.title}
           </Link>
@@ -70,7 +65,7 @@ export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardPro
               {author.name}
             </span>
           )}
-          <span aria-hidden="true" className="text-[var(--text-subtle)] text-xs">
+          <span aria-hidden="true" className="text-[var(--text-muted)] text-xs">
             ·
           </span>
           <MetaTimestamp
@@ -88,6 +83,6 @@ export function HorizontalNewsCard({ article, index = 0 }: HorizontalNewsCardPro
           variant="surface"
         />
       </div>
-    </motion.article>
+    </article>
   );
 }

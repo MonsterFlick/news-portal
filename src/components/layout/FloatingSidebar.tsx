@@ -143,30 +143,10 @@ export function FloatingSidebar() {
         aria-label="Primary sidebar navigation"
         className="glass-chrome pointer-events-auto flex w-[60px] flex-col items-center justify-between rounded-full py-2.5 px-2.5"
       >
-        {/* Brand Mark */}
-        <Link
-          href="/"
-          aria-label="Meridian Dispatch Home"
-          onClick={() =>
-            setPendingNav({ key: "home", targetPath: "/", fromPath: pathname })
-          }
-          className="group relative flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-none"
-        >
-          <span
-            className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm transition-transform duration-200 group-hover:scale-105"
-            style={{ background: "var(--accent-gradient)" }}
-          >
-            M
-          </span>
-          <span className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] opacity-0 shadow-[var(--shadow-float)] border border-[var(--border-subtle)] translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0">
-            Meridian
-          </span>
-        </Link>
-
         {/* Primary Navigation — Clean in-place pill bloom on active icon */}
         <nav
           aria-label="Primary"
-          className="my-2.5 flex flex-col items-center gap-1.5"
+          className="mb-2.5 flex flex-col items-center gap-1.5"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -189,7 +169,7 @@ export function FloatingSidebar() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-0 rounded-full shadow-[0_4px_14px_rgba(37,99,235,0.36)] transition-all duration-200 ease-out",
+                    "pointer-events-none absolute inset-0 rounded-full shadow-sm transition-all duration-200 ease-out",
                     isActive
                       ? "opacity-100 scale-100"
                       : "opacity-0 scale-75"

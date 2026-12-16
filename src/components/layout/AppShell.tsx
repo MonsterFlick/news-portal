@@ -1,12 +1,25 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { FloatingSidebar } from "./FloatingSidebar";
 import { MobileHeader } from "./MobileHeader";
 import { MobileDrawer } from "./MobileDrawer";
 import { EditorialMasthead } from "./EditorialMasthead";
-import { SearchCommandModal } from "@/components/overlays/SearchCommandModal";
 import { ToastViewport } from "@/components/overlays/ToastViewport";
+
+const EditorialCursor = dynamic(
+  () => import("./EditorialCursor").then((mod) => mod.EditorialCursor),
+  { ssr: false }
+);
+
+const SearchCommandModal = dynamic(
+  () =>
+    import("@/components/overlays/SearchCommandModal").then(
+      (mod) => mod.SearchCommandModal
+    ),
+  { ssr: false }
+);
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -23,14 +36,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <MobileHeader />
       <MobileDrawer />
 
-      {/* Main Responsive Shell: Left rail clearance on md+ */}
-      <div className="flex-1 w-full px-4 md:pl-[92px] md:pr-5 lg:pl-[96px] lg:pr-6 xl:pr-8 pt-4 md:pt-5 pb-14">
-        <div className="mx-auto w-full max-w-[1360px]">
+      {/* Main Responsive Shell: Fluid container with left-rail clearance on md+ */}
+      <div className="flex-1 w-full px-4 sm:px-6 md:pl-[92px] md:pr-6 lg:pl-[96px] lg:pr-8 min-[1760px]:px-12 pt-4 md:pt-5 pb-14">
+        <div className="mx-auto w-full max-w-[1600px]">
           <EditorialMasthead />
           <main id="main-content">{children}</main>
         </div>
       </div>
 
+      <EditorialCursor />
       <SearchCommandModal />
       <ToastViewport />
     </div>

@@ -159,7 +159,7 @@ export default function ProfilePage() {
                   className={cn(
                     "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
                     selected
-                      ? "text-white shadow-[0_4px_14px_rgba(37,99,235,0.25)]"
+                      ? "text-white shadow-sm"
                       : "bg-[var(--bg-sunken)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                   style={selected ? { background: "var(--accent-gradient)" } : undefined}

@@ -2,10 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import type { Article } from "@/types/news";
 import { AUTHORS } from "@/data/mockNews";
-import { cardRevealVariants } from "@/lib/motion";
 import { EditorialImage } from "./EditorialImage";
 import { AuthorChip } from "./AuthorChip";
 import { MetaTimestamp } from "./MetaTimestamp";
@@ -16,16 +14,12 @@ interface StandardNewsCardProps {
   index?: number;
 }
 
-export function StandardNewsCard({ article, index = 0 }: StandardNewsCardProps) {
+export function StandardNewsCard({ article }: StandardNewsCardProps) {
   const author = AUTHORS[article.authorId];
 
   return (
-    <motion.article
-      custom={index}
-      variants={cardRevealVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+    <article
+      data-cursor="read"
       className="news-card-surface group relative flex flex-col p-3"
     >
       {/* Concentric Inset Media (12px outer pad -> 14px radius) */}
@@ -58,7 +52,7 @@ export function StandardNewsCard({ article, index = 0 }: StandardNewsCardProps) 
           <h3 className="type-h3 text-[var(--text-primary)] line-clamp-3">
             <Link
               href={`/article/${article.slug}`}
-              className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)] transition-colors duration-200"
+              className="editorial-link-underline after:absolute after:inset-0 focus-visible:outline-none group-hover:text-[var(--accent-primary)]"
             >
               {article.title}
             </Link>
@@ -74,7 +68,7 @@ export function StandardNewsCard({ article, index = 0 }: StandardNewsCardProps) 
         <div className="relative z-10 flex items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
           <div className="min-w-0 flex items-center gap-2">
             {author && <AuthorChip author={author} variant="inline" />}
-            <span aria-hidden="true" className="text-[var(--text-subtle)] text-xs">
+            <span aria-hidden="true" className="text-[var(--text-muted)] text-xs">
               ·
             </span>
             <MetaTimestamp publishedAt={article.publishedAt} />
@@ -87,6 +81,6 @@ export function StandardNewsCard({ article, index = 0 }: StandardNewsCardProps) 
           />
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

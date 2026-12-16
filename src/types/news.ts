@@ -45,6 +45,15 @@ export interface Article {
   readCount: number;
   tags: string[];
   pullQuote: string;
+  keyTakeaways?: string[];
+  poll?: {
+    question: string;
+    options: Array<{ id: string; label: string; votes: number }>;
+  };
+  sections?: Array<{
+    heading: string;
+    paragraphs: string[];
+  }>;
   bodyParagraphs: string[];
 }
 

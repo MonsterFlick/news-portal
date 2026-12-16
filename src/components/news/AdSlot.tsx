@@ -56,7 +56,7 @@ export function AdSlot({ variant, className }: AdSlotProps) {
           <span>{config.label}</span>
         </span>
         <span
-          className="text-[11px] font-medium text-[var(--text-subtle)] shrink-0"
+          className="text-[11px] font-medium text-[var(--text-muted)] shrink-0"
           style={{ fontFamily: "var(--font-mono)" }}
         >
           <span className={hasMobileSwap ? "sm:hidden" : "hidden"}>

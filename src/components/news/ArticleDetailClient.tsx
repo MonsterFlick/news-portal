@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Share2 } from "lucide-react";
 import type { Article } from "@/types/news";
@@ -15,6 +15,15 @@ import { RelatedStories } from "./RelatedStories";
 import { NewsletterCard } from "./NewsletterCard";
 import { AdSlot } from "./AdSlot";
 import { TrendingWidget } from "./TrendingWidget";
+import {
+  ArticleReaderToolbar,
+  CopyablePullQuote,
+  InlineArticlePoll,
+  KeyTakeawaysCard,
+  ReaderReactionsStrip,
+  type ProseSize,
+} from "./ArticleInteractive";
+import { cn } from "@/lib/utils";
 
 interface ArticleDetailClientProps {
   article: Article;
@@ -26,6 +35,7 @@ export function ArticleDetailClient({
   related,
 }: ArticleDetailClientProps) {
   const { pushToast } = usePortal();
+  const [proseSize, setProseSize] = useState<ProseSize>("md");
   const author = AUTHORS[article.authorId];
   const categoryLabel =
     CATEGORIES.find((c) => c.slug === article.category)?.label ??
@@ -45,12 +55,28 @@ export function ArticleDetailClient({
     }
   };
 
+  const proseSizeClass =
+    proseSize === "sm"
+      ? "text-[15.5px] leading-[1.68]"
+      : proseSize === "lg"
+        ? "text-[19px] leading-[1.76]"
+        : "type-prose";
+
+  const defaultPoll = article.poll ?? {
+    question: `How significant is this shift for ${categoryLabel.toLowerCase()} over the next five years?`,
+    options: [
+      { id: "transformative", label: "Transformative — reshapes industry standards", votes: 312 },
+      { id: "incremental", label: "Steady — meaningful incremental progress", votes: 184 },
+      { id: "early", label: "Too early — requires commercial proof", votes: 76 },
+    ],
+  };
+
   return (
     <>
       <ReadingProgress />
 
       {/* Full-Width Editorial Reading Grid + Sticky Right Rail with Ad Spaces */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr_296px] xl:grid-cols-[1fr_320px] min-[1440px]:grid-cols-[1fr_340px] gap-8 items-start">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_312px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
         <article className="min-w-0">
           {/* Back Breadcrumb */}
           <div className="mb-6 flex items-center justify-between">
@@ -70,19 +96,16 @@ export function ArticleDetailClient({
           {/* Article Header */}
           <header className="space-y-5">
             {article.kicker && (
-              <p
-                className="type-kicker bg-clip-text text-transparent inline-block"
-                style={{ backgroundImage: "var(--accent-gradient)" }}
-              >
+              <p className="type-kicker text-[var(--accent-primary)]">
                 {article.kicker}
               </p>
             )}
 
-            <h1 className="type-display text-[var(--text-primary)]">
+            <h1 className="font-editorial text-[2.25rem] sm:text-[2.85rem] lg:text-[3.25rem] leading-[1.06] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
               {article.title}
             </h1>
 
-            <p className="type-lead text-[var(--text-secondary)] max-w-3xl">
+            <p className="type-lead text-[var(--text-secondary)]">
               {article.excerpt}
             </p>
 
@@ -116,8 +139,15 @@ export function ArticleDetailClient({
             </div>
           </header>
 
+          {/* Interactive Reader Toolbar (Audio Dispatch + Font Size) */}
+          <ArticleReaderToolbar
+            readingTimeMinutes={article.readingTimeMinutes}
+            proseSize={proseSize}
+            onChangeSize={setProseSize}
+          />
+
           {/* Hero Photography */}
-          <figure className="my-8 space-y-2.5">
+          <figure className="my-6 space-y-2.5">
             <div className="overflow-hidden rounded-[var(--radius-xl)] aspect-[16/10] shadow-[var(--shadow-card)]">
               <EditorialImage
                 src={article.imageUrl}
@@ -133,31 +163,114 @@ export function ArticleDetailClient({
             )}
           </figure>
 
-          {/* Long-Form Prose (comfortable 72ch column inside main editorial surface) */}
-          <div className="max-w-[72ch] space-y-6">
-            {article.bodyParagraphs.slice(0, 2).map((paragraph, idx) => (
-              <p key={idx} className="type-prose">
-                {paragraph}
-              </p>
-            ))}
+          {/* Interactive Key Takeaways */}
+          {article.keyTakeaways && article.keyTakeaways.length > 0 && (
+            <KeyTakeawaysCard items={article.keyTakeaways} />
+          )}
 
-            {/* Styled Pull Quote */}
-            <blockquote className="my-8 rounded-[var(--radius-xl)] bg-[var(--bg-surface)] p-6 sm:p-8 border border-[var(--border-subtle)] shadow-[var(--shadow-card)]">
-              <p
-                className="type-h2 bg-clip-text text-transparent"
-                style={{ backgroundImage: "var(--accent-gradient)" }}
-              >
-                &ldquo;{article.pullQuote}&rdquo;
-              </p>
-            </blockquote>
+          {/* Long-Form Segregated Editorial Sections */}
+          <div className="w-full space-y-8">
+            {article.sections && article.sections.length > 0 ? (
+              article.sections.map((section, sIdx) => (
+                <section
+                  key={section.heading}
+                  className={cn(
+                    "space-y-5",
+                    sIdx > 0 && "pt-8 border-t border-[var(--border-subtle)]"
+                  )}
+                >
+                  <h2 className="font-editorial text-[1.5rem] sm:text-[1.75rem] font-semibold tracking-[-0.018em] text-[var(--text-primary)]">
+                    {section.heading}
+                  </h2>
 
-            {article.bodyParagraphs.slice(2).map((paragraph, idx) => (
-              <p key={idx + 2} className="type-prose">
-                {paragraph}
-              </p>
-            ))}
+                  {section.paragraphs.map((paragraph, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className={cn(
+                        "text-[var(--text-prose-color)]",
+                        proseSizeClass,
+                        sIdx === 0 && pIdx === 0 && "editorial-dropcap"
+                      )}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
 
-            {/* Tags */}
+                  {sIdx === 0 && (
+                    <CopyablePullQuote
+                      quote={article.pullQuote}
+                      authorName={author?.name}
+                      onCopied={() =>
+                        pushToast("Quote copied to clipboard", "success")
+                      }
+                    />
+                  )}
+
+                  {sIdx === 1 && (
+                    <InlineArticlePoll
+                      question={defaultPoll.question}
+                      options={defaultPoll.options}
+                    />
+                  )}
+                </section>
+              ))
+            ) : (
+              <>
+                {article.bodyParagraphs.slice(0, 2).map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    className={cn(
+                      "text-[var(--text-prose-color)]",
+                      proseSizeClass,
+                      idx === 0 && "editorial-dropcap"
+                    )}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
+                <CopyablePullQuote
+                  quote={article.pullQuote}
+                  authorName={author?.name}
+                  onCopied={() =>
+                    pushToast("Quote copied to clipboard", "success")
+                  }
+                />
+
+                {article.bodyParagraphs.slice(2, 4).map((paragraph, idx) => (
+                  <p
+                    key={idx + 2}
+                    className={cn(
+                      "text-[var(--text-prose-color)]",
+                      proseSizeClass
+                    )}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
+                <InlineArticlePoll
+                  question={defaultPoll.question}
+                  options={defaultPoll.options}
+                />
+
+                {article.bodyParagraphs.slice(4).map((paragraph, idx) => (
+                  <p
+                    key={idx + 4}
+                    className={cn(
+                      "text-[var(--text-prose-color)]",
+                      proseSizeClass
+                    )}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </>
+            )}
+
+            {/* Reader Reactions & Tags */}
+            <ReaderReactionsStrip />
+
             <div className="pt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
               {article.tags.map((tag) => (
                 <span
@@ -171,7 +284,7 @@ export function ArticleDetailClient({
           </div>
 
           {/* In-Feed Ad Space */}
-          <div className="mt-10">
+          <div className="mt-10 w-full">
             <AdSlot variant="infeed" />
           </div>
 

@@ -10,6 +10,7 @@ interface EditorialImageProps {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  sizes?: string;
 }
 
 export function EditorialImage({
@@ -18,9 +19,10 @@ export function EditorialImage({
   className,
   imgClassName,
   priority = false,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 33vw",
 }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
 
   return (
     <div
@@ -29,11 +31,8 @@ export function EditorialImage({
         className
       )}
     >
-      {!loaded && !failed && (
-        <div
-          aria-hidden="true"
-          className="skeleton-shimmer absolute inset-0"
-        />
+      {!priority && !loaded && !failed && (
+        <div aria-hidden="true" className="skeleton-shimmer absolute inset-0" />
       )}
 
       {failed ? (
@@ -42,8 +41,7 @@ export function EditorialImage({
           aria-label={alt}
           className="absolute inset-0 flex items-end p-4"
           style={{
-            background:
-              "radial-gradient(circle at 20% 20%, rgba(37,99,235,0.35), transparent 55%), radial-gradient(circle at 80% 75%, rgba(124,58,237,0.35), transparent 60%), linear-gradient(135deg, #13161F 0%, #1E293B 100%)",
+            backgroundColor: "#1A1A18",
           }}
         >
           <span className="type-kicker text-white/70">Meridian Archive</span>
@@ -53,13 +51,17 @@ export function EditorialImage({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes={sizes}
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
+          decoding={priority ? "sync" : "async"}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           className={cn(
-            "object-cover transition-opacity duration-300 ease-out",
-            loaded ? "opacity-100" : "opacity-0",
+            "object-cover",
+            !priority && "transition-opacity duration-300 ease-out",
+            priority || loaded ? "opacity-100" : "opacity-0",
             imgClassName
           )}
         />

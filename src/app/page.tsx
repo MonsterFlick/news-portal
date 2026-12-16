@@ -84,7 +84,7 @@ export default function HomePage() {
       />
 
       {/* Main Content + Sticky Right Rail */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_296px] xl:grid-cols-[1fr_320px] min-[1440px]:grid-cols-[1fr_340px] gap-6 xl:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_312px] 2xl:grid-cols-[minmax(0,1fr)_340px] gap-6 xl:gap-8 items-start">
         {/* Main Editorial Canvas */}
         <div className="min-w-0 space-y-8">
           {isRefreshing ? (
@@ -175,7 +175,7 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 min-[1440px]:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {standardGridArticles.map((article, idx) => (
                     <StandardNewsCard
                       key={article.id}
@@ -238,7 +238,7 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 min-[1440px]:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {designScienceSpotlight.map((article, idx) => (
                     <StandardNewsCard
                       key={article.id}
@@ -281,7 +281,7 @@ export default function HomePage() {
               )}
 
               {filteredArticles.length > 1 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 min-[1440px]:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filteredArticles.slice(1).map((article, idx) => (
                     <StandardNewsCard
                       key={article.id}

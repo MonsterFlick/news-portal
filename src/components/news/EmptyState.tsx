@@ -34,7 +34,7 @@ export function EmptyState({
           {actionHref ? (
             <Link
               href={actionHref}
-              className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.26)] hover:opacity-95 transition-opacity"
+              className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
               style={{ background: "var(--accent-gradient)" }}
             >
               {actionLabel}
@@ -43,7 +43,7 @@ export function EmptyState({
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.26)] hover:opacity-95 transition-opacity"
+              className="inline-flex h-10 items-center justify-center rounded-full px-5 text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
               style={{ background: "var(--accent-gradient)" }}
             >
               {actionLabel}

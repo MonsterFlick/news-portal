@@ -103,7 +103,7 @@ export function NewsletterCard({
                   : "flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
               )}
             >
-              <div className="space-y-2 max-w-md">
+              <div className="space-y-2 flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <Mail className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
                   <span className="type-kicker text-[var(--accent-primary)]">
@@ -128,7 +128,7 @@ export function NewsletterCard({
                 noValidate
                 className={cn(
                   "space-y-2",
-                  isCompact ? "w-full" : "w-full lg:max-w-md"
+                  isCompact ? "w-full" : "w-full lg:w-[min(100%,460px)] shrink-0"
                 )}
               >
                 <div
@@ -158,7 +158,7 @@ export function NewsletterCard({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.28)] hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-70"
+                    className="inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-70"
                     style={{ background: "var(--accent-gradient)" }}
                   >
                     {submitting ? (

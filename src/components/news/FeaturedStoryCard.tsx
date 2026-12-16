@@ -2,10 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import type { Article } from "@/types/news";
 import { AUTHORS } from "@/data/mockNews";
-import { cardRevealVariants } from "@/lib/motion";
 import { EditorialImage } from "./EditorialImage";
 import { AuthorChip } from "./AuthorChip";
 import { MetaTimestamp } from "./MetaTimestamp";
@@ -16,17 +14,13 @@ interface FeaturedStoryCardProps {
   index?: number;
 }
 
-export function FeaturedStoryCard({ article, index = 0 }: FeaturedStoryCardProps) {
+export function FeaturedStoryCard({ article }: FeaturedStoryCardProps) {
   const author = AUTHORS[article.authorId];
 
   return (
-    <motion.article
-      custom={index}
-      variants={cardRevealVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
-      className="group relative overflow-hidden rounded-[var(--radius-xl)] aspect-[16/10] sm:aspect-[4/3] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all duration-300 hover:-translate-y-0.5"
+    <article
+      data-cursor="read"
+      className="group relative overflow-hidden rounded-[var(--radius-xl)] aspect-[16/10] sm:aspect-[4/3] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]"
     >
       <EditorialImage
         src={article.imageUrl}
@@ -74,7 +68,7 @@ export function FeaturedStoryCard({ article, index = 0 }: FeaturedStoryCardProps
         <h2 className="type-h2 text-[var(--text-on-media)] line-clamp-3">
           <Link
             href={`/article/${article.slug}`}
-            className="after:absolute after:inset-0 focus-visible:outline-none"
+            className="editorial-link-underline after:absolute after:inset-0 focus-visible:outline-none"
           >
             {article.title}
           </Link>
@@ -92,6 +86,6 @@ export function FeaturedStoryCard({ article, index = 0 }: FeaturedStoryCardProps
           />
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -193,7 +193,7 @@ export function CategorySelector({
                   <motion.span
                     layoutId={`activeCategoryPill-${layoutGroupId}`}
                     transition={motionTokens.springSnappy}
-                    className="absolute inset-0 rounded-full shadow-[0_4px_14px_rgba(37,99,235,0.28)]"
+                    className="absolute inset-0 rounded-full shadow-sm"
                     style={{ background: "var(--accent-gradient)" }}
                   />
                 )}
