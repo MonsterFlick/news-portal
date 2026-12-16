@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" width="800" height="180" fill="none">
+  <defs>
+    <linearGradient id="bgFeed" x1="0" y1="0" x2="800" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <pattern id="gridFeed" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="180" rx="16" fill="url(#bgFeed)"/>
+  <rect width="800" height="180" rx="16" fill="url(#gridFeed)"/>
+  <circle cx="710" cy="145" r="85" fill="rgba(255,255,255,0.09)"/>
+  <rect x="32" y="30" width="110" height="24" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="87" y="46" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">AD SPACE</text>
+  <text x="32" y="96" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">In-Feed Native Sponsor Unit</text>
+  <text x="32" y="124" fill="rgba(255,255,255,0.8)" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">High-visibility editorial break · 800 × 180</text>
+  <rect x="618" y="68" width="146" height="42" rx="21" fill="#FFFFFF"/>
+  <text x="691" y="94" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Visit Partner</text>
+</svg>

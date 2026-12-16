@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" fill="none">
+  <defs>
+    <linearGradient id="bgMob" x1="0" y1="0" x2="360" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <pattern id="gridMob" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="140" rx="14" fill="url(#bgMob)"/>
+  <rect width="360" height="140" rx="14" fill="url(#gridMob)"/>
+  <circle cx="320" cy="24" r="54" fill="rgba(255,255,255,0.10)"/>
+  <rect x="18" y="18" width="90" height="22" rx="11" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.34)"/>
+  <text x="63" y="33" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">AD SPACE</text>
+  <text x="18" y="68" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3">Mobile Sponsor Banner</text>
+  <text x="18" y="90" fill="rgba(255,255,255,0.82)" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Safe-area responsive · 360 × 140</text>
+  <rect x="18" y="102" width="112" height="26" rx="13" fill="#FFFFFF"/>
+  <text x="74" y="119" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">Learn More</text>
+</svg>
