@@ -210,9 +210,9 @@ export const ARTICLES: Article[] = [
     poll: {
       question: "Will co-packaged optical interconnects become standard in hyperscale clusters by 2029?",
       options: [
-        { id: "yes", label: "Yes â€” thermal limits force adoption", votes: 642 },
+        { id: "yes", label: "Yes — thermal limits force adoption", votes: 642 },
         { id: "hybrid", label: "Only for flagship AI training pods", votes: 289 },
-        { id: "no", label: "No â€” copper packaging will keep scaling", votes: 94 },
+        { id: "no", label: "No — copper packaging will keep scaling", votes: 94 },
       ],
     },
     sections: [
@@ -220,7 +220,7 @@ export const ARTICLES: Article[] = [
         heading: "The Copper Bottleneck",
         paragraphs: [
           "Inside a vibration-isolated cleanroom on the outskirts of Zurich, engineers are aligning laser fibers thinner than a spider's silk onto standard 300-millimeter silicon wafers. What looks like delicate watchmaking is actually the blueprint for the next decade of industrial computing.",
-          "As frontier models and scientific simulations scale, the primary bottleneck is no longer raw transistor densityâ€”it is heat and copper resistance. Moving data between memory stacks and accelerators consumes more power than the arithmetic operations themselves."
+          "As frontier models and scientific simulations scale, the primary bottleneck is no longer raw transistor density—it is heat and copper resistance. Moving data between memory stacks and accelerators consumes more power than the arithmetic operations themselves."
         ],
       },
       {
@@ -235,17 +235,17 @@ export const ARTICLES: Article[] = [
         heading: "What Utilities & Foundries Watch Next",
         paragraphs: [
           "Thermal engineers who toured the Zurich pilot facility noted that liquid-cooling manifolds shrank by nearly a third on optical test blades. Lower junction temperatures also extend memory lifespan, reducing replacement cycles across multi-year cluster deployments.",
-          "Energy utilities are watching closely. If hyperscale campuses adopt co-packaged optics at scale by 2028, projected grid demand curves in northern Virginia, Dublin, and Frankfurt could flatten significantlyâ€”buying precious breathing room for renewable transmission buildouts.",
+          "Energy utilities are watching closely. If hyperscale campuses adopt co-packaged optics at scale by 2028, projected grid demand curves in northern Virginia, Dublin, and Frankfurt could flatten significantly—buying precious breathing room for renewable transmission buildouts.",
           "Still, packaging yield remains the decisive hurdle. Aligning thousands of microscopic laser couplers to sub-micron tolerances without slowing wafer assembly lines will separate laboratory triumphs from commercial dominance over the next twenty-four months."
         ],
       },
     ],
     bodyParagraphs: [
       "Inside a vibration-isolated cleanroom on the outskirts of Zurich, engineers are aligning laser fibers thinner than a spider's silk onto standard 300-millimeter silicon wafers. What looks like delicate watchmaking is actually the blueprint for the next decade of industrial computing.",
-      "As frontier models and scientific simulations scale, the primary bottleneck is no longer raw transistor densityâ€”it is heat and copper resistance. Moving data between memory stacks and accelerators consumes more power than the arithmetic operations themselves.",
+      "As frontier models and scientific simulations scale, the primary bottleneck is no longer raw transistor density—it is heat and copper resistance. Moving data between memory stacks and accelerators consumes more power than the arithmetic operations themselves.",
       "Silicon photonics solves this by routing modulated laser pulses directly inside microscopic silicon nitride channels etched alongside traditional CMOS logic. In benchmark trials verified this week, the hybrid optical-matrix rack sustained 1.6 terabits per second per millimeter of edge bandwidth at an 18-fold reduction in thermal dissipation.",
       "Crucially, the fabrication lines do not require exotic materials or billion-dollar cleanroom overhauls. Standard lithography tools can pattern the waveguides, allowing mid-tier European and Japanese foundries to enter a market previously gated by extreme ultraviolet monopolies.",
-      "Energy utilities are watching closely. If hyperscale campuses adopt co-packaged optics at scale by 2028, projected grid demand curves in northern Virginia, Dublin, and Frankfurt could flatten significantlyâ€”buying precious breathing room for renewable transmission buildouts."
+      "Energy utilities are watching closely. If hyperscale campuses adopt co-packaged optics at scale by 2028, projected grid demand curves in northern Virginia, Dublin, and Frankfurt could flatten significantly—buying precious breathing room for renewable transmission buildouts."
     ],
   },
   {
@@ -280,7 +280,7 @@ export const ARTICLES: Article[] = [
         heading: "From Point-to-Point Cables to a Shared Grid",
         paragraphs: [
           "Signed after fourteen months of quiet technical diplomacy in Rotterdam, the North Sea Meshed Grid Accord transforms isolated wind farms into a single shared power continent.",
-          "Historically, subsea cables ran point-to-pointâ€”connecting one turbine array to one shore substation. Whenever coastal demand dipped, gigawatts of clean generation were curtailed while neighboring countries burned gas."
+          "Historically, subsea cables ran point-to-point—connecting one turbine array to one shore substation. Whenever coastal demand dipped, gigawatts of clean generation were curtailed while neighboring countries burned gas."
         ],
       },
       {
@@ -294,7 +294,7 @@ export const ARTICLES: Article[] = [
     ],
     bodyParagraphs: [
       "Signed after fourteen months of quiet technical diplomacy in Rotterdam, the North Sea Meshed Grid Accord transforms isolated wind farms into a single shared power continent.",
-      "Historically, subsea cables ran point-to-pointâ€”connecting one turbine array to one shore substation. Whenever coastal demand dipped, gigawatts of clean generation were curtailed while neighboring countries burned gas.",
+      "Historically, subsea cables ran point-to-point—connecting one turbine array to one shore substation. Whenever coastal demand dipped, gigawatts of clean generation were curtailed while neighboring countries burned gas.",
       "The newly approved 4.2-gigawatt high-voltage direct-current spine introduces multi-terminal subsea circuit breakers capable of rerouting power in under four milliseconds across Belgian, Dutch, German, British, and Norwegian networks.",
       "Optical fiber sensors woven inside the armored cable sheathing continuously monitor seabed temperature and anchor-drag vibrations, feeding predictive diagnostics to coastal control centers in real time."
     ],
@@ -330,7 +330,7 @@ export const ARTICLES: Article[] = [
       {
         heading: "Beyond Glass Spectacle",
         paragraphs: [
-          "For twenty years, flagship civic architecture chased theatrical glass cantilevers that looked dramatic in drone photography and felt exhausting at street levelâ€”echoing footsteps, blinding afternoon glare, and colossal cooling bills.",
+          "For twenty years, flagship civic architecture chased theatrical glass cantilevers that looked dramatic in drone photography and felt exhausting at street level—echoing footsteps, blinding afternoon glare, and colossal cooling bills.",
           "A quieter generation of studios is swinging the pendulum back toward tactile geometry. Using engineered cross-laminated timber (CLT) paired with lime plaster and recessed clerestory skylights, new public halls in Aarhus, Portland, and Sapporo behave like acoustic instruments."
         ],
       },
@@ -339,12 +339,12 @@ export const ARTICLES: Article[] = [
         paragraphs: [
           "Measurements inside Trondheim's new waterfront reading hall show ambient reverberation times under 0.6 seconds even at peak Saturday occupancy, achieved without hanging synthetic foam baffles.",
           "Beyond comfort, the carbon ledger is decisive: each cubic meter of certified regional spruce locks away roughly one ton of atmospheric carbon while cutting foundation concrete mass by 30 percent.",
-          "Librarians and municipal planners report that visitors stay nearly twice as long in warm timber reading rooms compared with legacy glass annexesâ€”turning transit-adjacent halls back into genuine neighborhood living rooms."
+          "Librarians and municipal planners report that visitors stay nearly twice as long in warm timber reading rooms compared with legacy glass annexes—turning transit-adjacent halls back into genuine neighborhood living rooms."
         ],
       },
     ],
     bodyParagraphs: [
-      "For twenty years, flagship civic architecture chased theatrical glass cantilevers that looked dramatic in drone photography and felt exhausting at street levelâ€”echoing footsteps, blinding afternoon glare, and colossal cooling bills.",
+      "For twenty years, flagship civic architecture chased theatrical glass cantilevers that looked dramatic in drone photography and felt exhausting at street level—echoing footsteps, blinding afternoon glare, and colossal cooling bills.",
       "A quieter generation of studios is swinging the pendulum back toward tactile geometry. Using engineered cross-laminated timber (CLT) paired with lime plaster and recessed clerestory skylights, new public halls in Aarhus, Portland, and Sapporo behave like acoustic instruments.",
       "Measurements inside Trondheim's new waterfront reading hall show ambient reverberation times under 0.6 seconds even at peak Saturday occupancy, achieved without hanging synthetic foam baffles.",
       "Beyond comfort, the carbon ledger is decisive: each cubic meter of certified regional spruce locks away roughly one ton of atmospheric carbon while cutting foundation concrete mass by 30 percent."
@@ -364,7 +364,7 @@ export const ARTICLES: Article[] = [
     imageUrl:
       "/images/articles/art-04.jpg",
     imageAlt: "Rows of solar panels stretching across a sunlit desert plain under clear sky",
-    imageCaption: "Co-located solar and sodium storage yards operate reliably across 50Â°C ambient swings.",
+    imageCaption: "Co-located solar and sodium storage yards operate reliably across 50°C ambient swings.",
     trendingRank: 4,
     readCount: 22900,
     tags: ["Grid-Scale Sodium", "Clean Energy", "Materials"],
@@ -373,7 +373,7 @@ export const ARTICLES: Article[] = [
     bodyParagraphs: [
       "Electric vehicles needed energy density per kilogram, pushing the battery industry into an intense hunt for lithium and nickel. Stationary power grids have an entirely different equation: weight is irrelevant, while thermal safety, raw abundance, and 20-year cycle life dictate everything.",
       "This quarter, three utility-scale installations in Spain, Chile, and Gujarat commissioned 800-megawatt-hour sodium-ion blocks at turnkey costs 22 percent below comparable lithium iron phosphate yards.",
-      "Because sodium-ion cells can be discharged safely to zero volts during shipping and operate cleanly between -20Â°C and +55Â°C without aggressive liquid chillers, parasitic cooling losses drop dramatically."
+      "Because sodium-ion cells can be discharged safely to zero volts during shipping and operate cleanly between -20°C and +55°C without aggressive liquid chillers, parasitic cooling losses drop dramatically."
     ],
   },
   {
@@ -398,7 +398,7 @@ export const ARTICLES: Article[] = [
     pullQuote:
       "Two meters of basalt roof shield an entire habitat from cosmic radiation and 280-degree surface temperature swings.",
     bodyParagraphs: [
-      "While lunar surface temperatures swing wildly between boiling noon and cryogenic night, subsurface volcanic conduits formed three billion years ago maintain a steady, shirt-sleeve 17Â°C.",
+      "While lunar surface temperatures swing wildly between boiling noon and cryogenic night, subsurface volcanic conduits formed three billion years ago maintain a steady, shirt-sleeve 17°C.",
       "Reaching them without astronauts meant teaching small autonomous robots to rappel, hop, and coordinate mesh radio relays around jagged basalt overhangs where direct Earth line-of-sight vanishes.",
       "Over 72 hours of uninterrupted subterranean exploration, the trio mapped 1.4 kilometers of intact gallery ceiling, confirming structural stability wide enough to house modular pressurized laboratories."
     ],
@@ -424,7 +424,7 @@ export const ARTICLES: Article[] = [
       "Cutting-edge AI chips steal the headlines, yet factories still stop dead without a forty-cent power controller.",
     bodyParagraphs: [
       "Behind the multi-billion-dollar race for 2-nanometer processors lies a quieter financial turnaround: mature-node semiconductor fabs are booking multi-year take-or-pay contracts at record operating margins.",
-      "Industrial buyers burned by the supply freezes of 2021â€“2023 now treat 28-nanometer power management and automotive microcontrollers as strategic inventory rather than commodity spot purchases."
+      "Industrial buyers burned by the supply freezes of 2021–2023 now treat 28-nanometer power management and automotive microcontrollers as strategic inventory rather than commodity spot purchases."
     ],
   },
   {
@@ -449,7 +449,7 @@ export const ARTICLES: Article[] = [
       "Every border you remove forces you to get the proportions right. Restraint is harder than ornament.",
     bodyParagraphs: [
       "Open almost any major web portal from five years ago and the screen resembles an airport departure board: sticky banners competing with auto-playing sidebars, floating chat bubbles, and thick gray dividing rules.",
-      "A new generation of product teamsâ€”borrowing equally from Swiss print grids and physical hardware tolerancesâ€”treats visual calm as a measurable performance feature.",
+      "A new generation of product teams—borrowing equally from Swiss print grids and physical hardware tolerances—treats visual calm as a measurable performance feature.",
       "By pairing fluid sans-serif scales with soft layered elevation and disciplined whitespace, reading comprehension rises while perceived page complexity drops."
     ],
   },
@@ -473,7 +473,7 @@ export const ARTICLES: Article[] = [
     pullQuote:
       "A finished issue has a back cover. Knowing an argument will end makes people willing to sit down and finish it.",
     bodyParagraphs: [
-      "Step into independent newsstands from Antwerp to Melbourne and the racks are unexpectedly crowded with thick, Smyth-sewn quarterlies devoted to single subjectsâ€”urban waterways, contemporary ceramics, or maritime trade.",
+      "Step into independent newsstands from Antwerp to Melbourne and the racks are unexpectedly crowded with thick, Smyth-sewn quarterlies devoted to single subjects—urban waterways, contemporary ceramics, or maritime trade.",
       "Unlike ad-chasing legacy dailies, these micro-publishers survive on high reader trust, curated photography, and tactile paper stocks that reward slow weekend reading."
     ],
   },
@@ -506,7 +506,7 @@ export const ARTICLES: Article[] = [
     slug: "deep-ocean-thermal-sensors-pacific",
     title: "A Thousand Listening Buoys: Mapping the Pacific's Hidden Deep-Water Heat Currents",
     excerpt:
-      "Autonomous profiling floats descending 6,000 meters are revealing how abyssal currents bufferâ€”and sometimes accelerateâ€”coastal warming.",
+      "Autonomous profiling floats descending 6,000 meters are revealing how abyssal currents buffer—and sometimes accelerate—coastal warming.",
     category: "science",
     kicker: "OCEANOGRAPHY",
     authorId: "claire",
@@ -522,7 +522,7 @@ export const ARTICLES: Article[] = [
       "Ninety percent of planetary excess heat lives underwater; until recently, the bottom half of the ocean was mostly guesswork.",
     bodyParagraphs: [
       "Weather balloons and satellites monitor the upper atmosphere with pinpoint precision, yet two-thirds of Earth's volume lies below two thousand meters of crushing seawater.",
-      "Glass-sphere deep floats capable of withstanding 600 atmospheres of pressure are finally closing that blind spot, sharpening multi-year El NiÃ±o forecasts."
+      "Glass-sphere deep floats capable of withstanding 600 atmospheres of pressure are finally closing that blind spot, sharpening multi-year El Niño forecasts."
     ],
   },
   {
@@ -543,7 +543,7 @@ export const ARTICLES: Article[] = [
     readCount: 16900,
     tags: ["Local AI", "Workstations", "Privacy"],
     pullQuote:
-      "Latency isn't just milliseconds on a network chartâ€”it's whether a creative tool feels like an extension of your hand.",
+      "Latency isn't just milliseconds on a network chart—it's whether a creative tool feels like an extension of your hand.",
     bodyParagraphs: [
       "For boutiques handling unreleased industrial CAD files or documentary transcripts, shipping proprietary archives to third-party APIs was always an uneasy compromise.",
       "With high-bandwidth unified memory architectures reaching 512 GB in whisper-quiet desktop enclosures, local inference is shifting from hobbyist experiment to studio standard."
@@ -554,7 +554,7 @@ export const ARTICLES: Article[] = [
     slug: "mediterranean-sponge-cities-heat-resilience",
     title: "Cool Stone, Shaded Canals: How Barcelona and Athens Are Re-Engineering Summer Streets",
     excerpt:
-      "Permeable limestone pavements, revived subterranean cisterns, and micro-canopies cut neighborhood peak heat by up to 4.5Â°C.",
+      "Permeable limestone pavements, revived subterranean cisterns, and micro-canopies cut neighborhood peak heat by up to 4.5°C.",
     category: "climate",
     kicker: "URBAN ADAPTATION",
     authorId: "amara",
@@ -602,7 +602,7 @@ export const ARTICLES: Article[] = [
     slug: "industrial-heat-pumps-decarbonize-food-plants",
     title: "Steam Without Smoke: High-Temperature Heat Pumps Enter Heavy Food & Paper Mills",
     excerpt:
-      "New 180Â°C closed-loop compressors replace natural gas boilers across breweries, dairies, and textile dye houses.",
+      "New 180°C closed-loop compressors replace natural gas boilers across breweries, dairies, and textile dye houses.",
     category: "business",
     kicker: "CLIMATE CAPITAL",
     authorId: "julian",
@@ -615,7 +615,7 @@ export const ARTICLES: Article[] = [
     readCount: 8700,
     tags: ["Industrial Decarbonization", "Manufacturing", "Energy"],
     pullQuote:
-      "Almost half of industrial energy isn't smelting steelâ€”it's boiling water below 200 degrees.",
+      "Almost half of industrial energy isn't smelting steel—it's boiling water below 200 degrees.",
     bodyParagraphs: [
       "Low- and medium-temperature process steam accounts for an enormous slice of global natural gas consumption, yet it is the easiest industrial tier to electrify.",
       "With payback windows shrinking under three years in high-gas-price regions, plant CFOs are signing equipment leases at record speed."
@@ -642,7 +642,7 @@ export const ARTICLES: Article[] = [
       "A great room is the second instrument on stage; tuning the ceiling means every genre finally gets its honest voice.",
     bodyParagraphs: [
       "Traditional symphonic halls ruin amplified electronic sets with muddy bass bloom, while deadened rock clubs starve unamplified strings of warmth.",
-      "Copenhagen's harbor pavilion bridges the divide physicallyâ€”moving giant sculpted birch canopies rather than relying on artificial digital reverb."
+      "Copenhagen's harbor pavilion bridges the divide physically—moving giant sculpted birch canopies rather than relying on artificial digital reverb."
     ],
   },
   {
