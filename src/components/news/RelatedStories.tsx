@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { AnimatePresence, motion, type PanInfo } from "framer-motion";
+import { motion, type PanInfo } from "framer-motion";
 import type { Article } from "@/types/news";
 import { motionTokens } from "@/lib/motion";
 import { StandardNewsCard } from "./StandardNewsCard";
@@ -15,28 +15,23 @@ interface RelatedStoriesProps {
 
 export function RelatedStories({ articles, categoryLabel }: RelatedStoriesProps) {
   const [mobileIndex, setMobileIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
   const total = articles.length;
 
   if (total === 0) return null;
 
-  const currentArticle = articles[mobileIndex % total];
-
-  const handlePrev = () => {
-    setDirection(-1);
+  const handlePrev = () =>
     setMobileIndex((prev) => (prev - 1 + total) % total);
-  };
-
-  const handleNext = () => {
-    setDirection(1);
+  const handleNext = () =>
     setMobileIndex((prev) => (prev + 1) % total);
-  };
 
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+  const handleDragEnd = (
+    _: MouseEvent | TouchEvent | PointerEvent,
+    info: PanInfo
+  ) => {
     if (total <= 1) return;
-    if (info.offset.x < -50 || info.velocity.x < -300) {
+    if (info.offset.x < -45 || info.velocity.x < -280) {
       handleNext();
-    } else if (info.offset.x > 50 || info.velocity.x > 300) {
+    } else if (info.offset.x > 45 || info.velocity.x > 280) {
       handlePrev();
     }
   };
@@ -57,25 +52,25 @@ export function RelatedStories({ articles, categoryLabel }: RelatedStoriesProps)
         </Link>
       </div>
 
-      {/* Mobile: Single full-width card with Drag/Swipe + Arrow switcher */}
-      <div className="md:hidden space-y-4 overflow-hidden">
-        <AnimatePresence mode="wait" initial={false} custom={direction}>
+      {/* Mobile: Continuous horizontal slide track (no blink/fade on-off) */}
+      <div className="md:hidden space-y-4">
+        <div className="overflow-hidden">
           <motion.div
-            key={currentArticle.id}
-            custom={direction}
-            initial={{ opacity: 0, x: direction > 0 ? 36 : -36 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: direction > 0 ? -36 : 36 }}
-            transition={{ duration: 0.22, ease: motionTokens.easeOutExpo }}
+            animate={{ x: `-${mobileIndex * 100}%` }}
+            transition={{ duration: 0.34, ease: motionTokens.easeOutExpo }}
             drag={total > 1 ? "x" : false}
             dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.22}
+            dragElastic={0.14}
             onDragEnd={handleDragEnd}
-            className="touch-pan-y select-none"
+            className="flex touch-pan-y select-none"
           >
-            <StandardNewsCard article={currentArticle} index={0} />
+            {articles.map((article, idx) => (
+              <div key={article.id} className="w-full shrink-0">
+                <StandardNewsCard article={article} index={idx} />
+              </div>
+            ))}
           </motion.div>
-        </AnimatePresence>
+        </div>
 
         {total > 1 && (
           <div className="flex items-center justify-between px-1">
@@ -92,7 +87,7 @@ export function RelatedStories({ articles, categoryLabel }: RelatedStoriesProps)
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous related story"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] hover:border-[var(--border-default)] active:scale-95 transition-all"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] hover:border-[var(--border-default)] active:scale-95 transition-transform"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -100,7 +95,7 @@ export function RelatedStories({ articles, categoryLabel }: RelatedStoriesProps)
                 type="button"
                 onClick={handleNext}
                 aria-label="Next related story"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] hover:border-[var(--border-default)] active:scale-95 transition-all"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] shadow-[var(--shadow-card)] hover:border-[var(--border-default)] active:scale-95 transition-transform"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
